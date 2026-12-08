@@ -4,7 +4,7 @@ This file serves as a reference for AI coding agents and human developers workin
 
 ## Project Overview
 
-`Fireball Predictor` is a multi-loader Minecraft mod (**Fabric** and **NeoForge**) built on Minecraft **26.3** using **Stonecutter** (`0.9.8`) that predicts and visualizes the trajectory and explosion impact of fireballs (and wither skulls) in real-time, client-side.
+`Fireball Predictor` is a multi-loader Minecraft mod (**Fabric** and **NeoForge**) built on Minecraft **26.4** using **Stonecutter** (`0.9.8`) that predicts and visualizes the trajectory and explosion impact of fireballs (and wither skulls) in real-time, client-side.
 
 ### Architecture Flow
 
@@ -125,10 +125,10 @@ Here are the key source files and resources in the project:
 * Dedicated GameTest source set (`src/gametest/java` and `src/gametest/resources/fabric.mod.json`) split across [`TrajectoryTests.java`](src/gametest/java/com/simonconrad/fireballpredictor/gametest/TrajectoryTests.java), [`DamageTests.java`](src/gametest/java/com/simonconrad/fireballpredictor/gametest/DamageTests.java), [`OwnerTests.java`](src/gametest/java/com/simonconrad/fireballpredictor/gametest/OwnerTests.java), [`ThemeTests.java`](src/gametest/java/com/simonconrad/fireballpredictor/gametest/ThemeTests.java), and [`HeartTextureTests.java`](src/gametest/java/com/simonconrad/fireballpredictor/gametest/HeartTextureTests.java) (sharing [`GameTestBase.java`](src/gametest/java/com/simonconrad/fireballpredictor/gametest/GameTestBase.java) with `resetGlobalState()`): Comprehensive regression test suite of 79 automated GameTests checking predicted trajectories, trajectory dome boundary intercepts, block destruction against real explosions, owner inference, server restriction masks, the visual theme roster, zero-allocation color math pipeline, preview gallery procedural dome meshes, power-cache sentinel handling (server `-1.0f` fallthrough), theme time/color pins (frozen pulse factor, DEFAULT core color), extreme-power snapshot safety & graceful degradation, non-breaking projectile snapshot bypass, sparse state retrieval, the full explosion damage estimation pipeline with equipment-slot EPF matching, and heart overlay texture dimensions, half-unit transparency constraints, master crack coverage, border outline detection, and dynamic synthesis mask accuracy.
 
 ### 8. Build, Stonecutter & Publishing Infrastructure
-* [settings.gradle](settings.gradle): Configures Stonecutter (`dev.kikugie.stonecutter:0.9.8`) with `26.3-fabric` (`vcsVersion`) and `26.3-neoforge` subprojects.
-* [stonecutter.gradle](stonecutter.gradle): Root Stonecutter controller setting `stonecutter.active "26.3-fabric"`, defining `fabric` / `neoforge` constants for each subproject, and registering root-level aggregate tasks (`build`, `check`, `clean`, `publishMods`, `runGameTest`, `runClient`, `runClientWithShaders`, `runServer`).
-* [versions/26.3-fabric/gradle.properties](versions/26.3-fabric/gradle.properties) & [versions/26.3-neoforge/gradle.properties](versions/26.3-neoforge/gradle.properties): Per-target loader properties (`loader=fabric` / `loader=neoforge`).
-* [libs.versions.toml](gradle/libs.versions.toml): Central Gradle version catalog for Minecraft `26.3`, Fabric Loom, Fabric API, NeoForge (`26.3.0.95`), ModDevGradle (`2.0.148`), Stonecutter (`0.9.8`), YACL (`fabric` & `neoforge`), Sodium, Iris, ModMenu, and publishing plugins.
+* [settings.gradle](settings.gradle): Configures Stonecutter (`dev.kikugie.stonecutter:0.9.8`) with `26.4-fabric` (`vcsVersion`) and `26.4-neoforge` subprojects.
+* [stonecutter.gradle](stonecutter.gradle): Root Stonecutter controller setting `stonecutter.active "26.4-fabric"`, defining `fabric` / `neoforge` constants for each subproject, and registering root-level aggregate tasks (`build`, `check`, `clean`, `publishMods`, `runGameTest`, `runClient`, `runClientWithShaders`, `runServer`).
+* [versions/26.4-fabric/gradle.properties](versions/26.4-fabric/gradle.properties) & [versions/26.4-neoforge/gradle.properties](versions/26.4-neoforge/gradle.properties): Per-target loader properties (`loader=fabric` / `loader=neoforge`).
+* [libs.versions.toml](gradle/libs.versions.toml): Central Gradle version catalog for Minecraft `26.4`, Fabric Loom (`1.19.7`), Fabric API (`0.169.2+26.4`), NeoForge (`26.4.0.0-beta`), ModDevGradle (`2.0.150`), Stonecutter (`0.9.8`), YACL (`fabric` & `neoforge`), Sodium, Iris, ModMenu, and publishing plugins.
 * [build.gradle](build.gradle): Multi-loader subproject build script conditionally applying `net.fabricmc.fabric-loom` or `net.neoforged.moddev`, filtering `fabric.mod.json` vs `META-INF/neoforge.mods.toml`, and configuring `publishMods` for each loader.
 * [neoforge.mods.toml](src/main/resources/META-INF/neoforge.mods.toml): NeoForge mod metadata descriptor.
 * [CHANGELOG.md](CHANGELOG.md): Keep a Changelog document parsed automatically by `build.gradle` (`getLatestChangelog()`) to extract version release notes.
@@ -140,14 +140,14 @@ Here are the key source files and resources in the project:
 ## Build and Run Details
 
 * **JDK Target**: Java 25 (configured in [build.gradle](build.gradle) under source and target compatibility, as well as compile release options).
-* **Gradle Toolchain**: Uses Gradle 9.6.1 wrapper + Stonecutter 0.9.8.
+* **Gradle Toolchain**: Uses Gradle 9.8.0 wrapper + Stonecutter 0.9.8.
 * **Commands**:
   * Build All Loaders (Fabric + NeoForge + GameTests): `.\gradlew build`
-  * Build Specific Loader: `.\gradlew :26.3-fabric:build` or `.\gradlew :26.3-neoforge:build`
-  * Run Client (Active Stonecutter Version): `.\gradlew runClient` (or `.\gradlew :26.3-neoforge:runClient`)
+  * Build Specific Loader: `.\gradlew :26.4-fabric:build` or `.\gradlew :26.4-neoforge:build`
+  * Run Client (Active Stonecutter Version): `.\gradlew runClient` (or `.\gradlew :26.4-neoforge:runClient`)
   * Run Client (Sodium + Iris + Shaders): `.\gradlew runClient -Pshaders` or `.\gradlew runClientWithShaders`
-  * Run Server: `.\gradlew runServer` (or `.\gradlew :26.3-neoforge:runServer`)
-  * Run GameTests: `.\gradlew runGameTest` (or `.\gradlew :26.3-fabric:runGameTest`)
+  * Run Server: `.\gradlew runServer` (or `.\gradlew :26.4-neoforge:runServer`)
+  * Run GameTests: `.\gradlew runGameTest` (or `.\gradlew :26.4-fabric:runGameTest`)
   * Switch Active Stonecutter Version: `.\gradlew "Reset active project"` or edit `stonecutter.active` in `stonecutter.gradle`
   * Publish Release (All Loaders): `.\gradlew publishMods` (Requires `MODRINTH_TOKEN` & `CURSEFORGE_TOKEN` environment variables)
 

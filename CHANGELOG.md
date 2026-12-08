@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.0
+- **Minecraft 26.4 Compatibility:** Updated Fireball Predictor for Minecraft 26.4 ("Deep Freeze"), including OIT-aware translucent rendering pipelines, `GuiPipeline` HUD rendering, `TextureResources`-based dynamic heart overlays, and codec-serializable command permissions.
+- **Dependency Upgrades:** Bumped Fabric Loader (`0.20.1`), Fabric API (`0.169.2+26.4`), YetAnotherConfigLib (`3.9.11+26.4-fabric`), ModMenu (`22.0.0-beta.2`), and Sodium (`mc26.4-0.9.4`).
+- **Build Toolchain:** Upgraded Gradle wrapper to `9.8.0` and Fabric Loom to `1.19.7` with automatic JDK 25 daemon selection.
+
 ## 1.12.0
 - **NeoForge Support:** Added native support for NeoForge alongside Fabric
 - **Stationary Fireball Power Sync:** Fixed an issue where exiting and re-entering a world with stationary fireballs caused them to lose their synced explosion power and fall back until impact

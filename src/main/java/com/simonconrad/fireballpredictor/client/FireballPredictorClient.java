@@ -122,12 +122,12 @@ public class FireballPredictorClient {
             event.registerBelow(
                     VanillaGuiLayers.CHAT,
                     Identifier.fromNamespaceAndPath("fireballpredictor", "impact_warning"),
-                    (graphics, tickCounter) -> renderImpactWarningHud(graphics)
+                    graphics -> renderImpactWarningHud(graphics)
             );
             event.registerAbove(
                     VanillaGuiLayers.PLAYER_HEALTH,
                     Identifier.fromNamespaceAndPath("fireballpredictor", "damage_hearts"),
-                    (graphics, tickCounter) -> renderDamageHeartsHud(graphics)
+                    graphics -> renderDamageHeartsHud(graphics)
             );
         });
 
@@ -197,13 +197,13 @@ public class FireballPredictorClient {
         HudElementRegistry.attachElementBefore(
                 VanillaHudElements.CHAT,
                 Identifier.fromNamespaceAndPath("fireballpredictor", "impact_warning"),
-                (graphics, tickCounter) -> renderImpactWarningHud(graphics)
+                graphics -> renderImpactWarningHud(graphics)
         );
 
         HudElementRegistry.attachElementAfter(
                 VanillaHudElements.HEALTH_BAR,
                 Identifier.fromNamespaceAndPath("fireballpredictor", "damage_hearts"),
-                (graphics, tickCounter) -> renderDamageHeartsHud(graphics)
+                graphics -> renderDamageHeartsHud(graphics)
         );
     }
     //?}
@@ -672,7 +672,7 @@ public class FireballPredictorClient {
             return 1.0f;
         }
 
-        return Mth.clamp((float) age / (float) totalTicks, 0.0f, 1.0f);
+        return Math.clamp((float) age / (float) totalTicks, 0.0f, 1.0f);
     }
 
     private static final class TrackedPrediction {

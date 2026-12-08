@@ -9,7 +9,7 @@ import com.simonconrad.fireballpredictor.projectile.WarningProjectileType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -219,12 +219,12 @@ public final class HeartOverlayRenderer {
             if (DynamicHeartOverlayManager.isInitialized()) {
                 Identifier dynamicTex = DynamicHeartOverlayManager.getOverlayTexture(leftLost, rightLost, blinking, frozen);
                 if (dynamicTex != null) {
-                    graphics.blit(RenderPipelines.GUI_TEXTURED, dynamicTex, x, y, 0.0F, 0.0F, HEART_SIZE, HEART_SIZE, HEART_SIZE, HEART_SIZE);
+                    graphics.blit(GuiPipeline.TEXTURED, dynamicTex, x, y, 0.0F, 0.0F, HEART_SIZE, HEART_SIZE, HEART_SIZE, HEART_SIZE);
                 }
             } else {
                 Identifier sprite = getOverlaySprite(leftLost, rightLost, blinking, frozen);
                 if (sprite != null) {
-                    graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, HEART_SIZE, HEART_SIZE);
+                    graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, HEART_SIZE, HEART_SIZE);
                 }
             }
         }

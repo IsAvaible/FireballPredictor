@@ -263,7 +263,7 @@ public final class PreviewThemeDecorations {
                     float twinkle = (float) Math.sin(time * 3.5f + s * 1.8f);
                     if (twinkle > -0.1f) {
                         int col = twinkle > 0.5f ? 0xFFFFFFFF : 0xFFDDD6FE;
-                        int a = Math.round(Mth.clamp((0.6f + 0.4f * twinkle) * 255 * pulse, 0, 255));
+                        int a = Math.round(Math.clamp((0.6f + 0.4f * twinkle) * 255 * pulse, 0, 255));
                         drawDiamondGlint(p, sx, sy, 1.6f + Math.max(0.0f, twinkle) * 0.8f, pack(col, a));
                     }
                 }

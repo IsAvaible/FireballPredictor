@@ -2,7 +2,7 @@ package com.simonconrad.fireballpredictor.client.gui.preview;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -94,21 +94,21 @@ public final class RenderUtils {
 
     /** Hermite smoothstep. */
     static float smoothstep(float t) {
-        t = Mth.clamp(t, 0.0f, 1.0f);
+        t = Math.clamp(t, 0.0f, 1.0f);
         return t * t * (3.0f - 2.0f * t);
     }
 
     /** Pack RGBA into an ARGB int (Minecraft's convention). */
     static int pack(int r, int g, int b, int a) {
-        return ((Mth.clamp(a, 0, 255)) << 24)
-                | ((Mth.clamp(r, 0, 255)) << 16)
-                | ((Mth.clamp(g, 0, 255)) << 8)
-                | (Mth.clamp(b, 0, 255));
+        return ((Math.clamp(a, 0, 255)) << 24)
+                | ((Math.clamp(r, 0, 255)) << 16)
+                | ((Math.clamp(g, 0, 255)) << 8)
+                | (Math.clamp(b, 0, 255));
     }
 
     /** Pack RGB and alpha into an ARGB int. */
     static int pack(int rgb, int a) {
-        return ((Mth.clamp(a, 0, 255)) << 24) | (rgb & 0xFFFFFF);
+        return ((Math.clamp(a, 0, 255)) << 24) | (rgb & 0xFFFFFF);
     }
 
     /** Desaturates a color using standard ITU-R luminance weighting. */
@@ -130,7 +130,7 @@ public final class RenderUtils {
     static void drawEffectBackground(Painter p, GuiGraphicsExtractor g, int x, int y, int size) {
         if (effectSpriteAvailable) {
             try {
-                g.blitSprite(RenderPipelines.GUI_TEXTURED,
+                g.blitSprite(GuiPipeline.TEXTURED,
                         Identifier.withDefaultNamespace("hud/effect_background"),
                         x, y, size, size);
                 return;
@@ -309,7 +309,7 @@ public final class RenderUtils {
             return false;
         }
         try {
-            p.graphics().blit(RenderPipelines.GUI_TEXTURED,
+            p.graphics().blit(GuiPipeline.TEXTURED,
                     icon.texture(), x, y,
                     icon.u(), icon.v(),
                     size, size,
@@ -409,7 +409,7 @@ public final class RenderUtils {
      */
     static void ribbonColumn(Painter p, int px, float cy, float half,
                              int r, int g, int b, float alpha) {
-        alpha = Mth.clamp(alpha, 0.0f, 1.0f);
+        alpha = Math.clamp(alpha, 0.0f, 1.0f);
         if (alpha <= 0.004f || half <= 0.0f) {
             return;
         }
@@ -422,7 +422,7 @@ public final class RenderUtils {
         int bottom = Mth.floor(cy + half);
         for (int py = top; py <= bottom; py++) {
             float dist = Math.abs(py + 0.5f - cy);
-            float coverage = Mth.clamp(half - dist, 0.0f, 1.0f);
+            float coverage = Math.clamp(half - dist, 0.0f, 1.0f);
             if (coverage <= 0.0f) {
                 continue;
             }
@@ -439,7 +439,7 @@ public final class RenderUtils {
      */
     static void softDisc(Painter p, float cx, float cy, float radius,
                          int r, int g, int b, float alpha) {
-        alpha = Mth.clamp(alpha, 0.0f, 1.0f);
+        alpha = Math.clamp(alpha, 0.0f, 1.0f);
         if (alpha <= 0.004f || radius <= 0.0f) {
             return;
         }
@@ -452,7 +452,7 @@ public final class RenderUtils {
             for (int px = x0; px <= x1; px++) {
                 float dx = px + 0.5f - cx;
                 float dist = (float) Math.sqrt(dx * dx + dy * dy);
-                float coverage = Mth.clamp(radius - dist, 0.0f, 1.0f);
+                float coverage = Math.clamp(radius - dist, 0.0f, 1.0f);
                 if (coverage <= 0.0f) {
                     continue;
                 }

@@ -76,7 +76,7 @@ public final class PredictionThemeRenderer {
                         .add(0, (seed == 0 ? 0.20 : (seed == 1 ? -0.18 : 0.10)) * width1, 0);
 
                 float arcWidth = width1 * 0.16f;
-                int arcAlpha = Mth.clamp((int) (centerAlpha1 * 1.15f), 0, maxAlpha);
+                int arcAlpha = Math.clamp((int) (centerAlpha1 * 1.15f), 0, maxAlpha);
 
                 // Outer ionized gas corona (electric cyan & cobalt)
                 emitRibbonQuad(consumer, positionMatrix, p1, jMid,
@@ -123,7 +123,7 @@ public final class PredictionThemeRenderer {
 
                 float tendrilWidthA = wA * 0.22f;
                 float tendrilWidthB = wB * 0.22f;
-                int soulAlpha = Mth.clamp((int) (baseCenterAlpha1 * alphaBlend1 * pulse1 * dash1 * fade * 1.15f), 0, maxAlpha);
+                int soulAlpha = Math.clamp((int) (baseCenterAlpha1 * alphaBlend1 * pulse1 * dash1 * fade * 1.15f), 0, maxAlpha);
 
                 emitRibbonQuad(consumer, positionMatrix, w1, w2,
                         rightDir.scale(tendrilWidthA), rightDir.scale(tendrilWidthB),
@@ -152,7 +152,7 @@ public final class PredictionThemeRenderer {
                 Vec3 fTip2 = fBase.add(rightDir.scale(flameOff2)).add(0, flameH2, 0);
 
                 float flameW = width1 * 0.22f;
-                int flameAlpha = Mth.clamp((int) (centerAlpha1 * 1.30f), 0, maxAlpha);
+                int flameAlpha = Math.clamp((int) (centerAlpha1 * 1.30f), 0, maxAlpha);
 
                 emitRibbonQuad(consumer, positionMatrix, fBase, fTip1,
                         rightDir.scale(flameW), rightDir.scale(flameW * 0.10f),
@@ -166,7 +166,7 @@ public final class PredictionThemeRenderer {
                     float emberSway = (float) Math.sin(animTime * 3.0 + i) * width1 * 0.5f;
                     Vec3 emberPos = fBase.add(rightDir.scale(emberSway)).add(0, emberRise, 0);
                     float emberSize = width1 * 0.07f;
-                    int emberAlpha = Mth.clamp((int) ((1.0f - emberRise / (width1 * 3.2f)) * maxAlpha * 1.2f), 0, maxAlpha);
+                    int emberAlpha = Math.clamp((int) ((1.0f - emberRise / (width1 * 3.2f)) * maxAlpha * 1.2f), 0, maxAlpha);
                     emitBillboardGlint(consumer, positionMatrix, emberPos, rightDir, trailUp, emberSize, 255, 220, 100, emberAlpha);
                 }
             }
@@ -191,7 +191,7 @@ public final class PredictionThemeRenderer {
                 Vec3 w2 = sB.add(rightDir.scale(wispLat * 0.8)).add(0, wispVert * 0.8, 0);
 
                 float wispW = wA * 0.20f;
-                int soulAlpha = Mth.clamp((int) (centerAlpha1 * 1.20f), 0, maxAlpha);
+                int soulAlpha = Math.clamp((int) (centerAlpha1 * 1.20f), 0, maxAlpha);
 
                 emitRibbonQuad(consumer, positionMatrix, w1, w2,
                         rightDir.scale(wispW), rightDir.scale(wispW),
@@ -213,7 +213,7 @@ public final class PredictionThemeRenderer {
                 float orbSway = (float) Math.sin(animTime * 2.0 + gu * 1.5) * wK * 0.45f;
                 Vec3 orbPos = p1.lerp(p2, t).add(rightDir.scale(orbSway)).add(0, orbRise, 0);
                 float orbSize = wK * 0.10f;
-                int orbAlpha = Mth.clamp((int) ((1.0f - orbRise / (wK * 2.6f)) * maxAlpha), 0, maxAlpha);
+                int orbAlpha = Math.clamp((int) ((1.0f - orbRise / (wK * 2.6f)) * maxAlpha), 0, maxAlpha);
                 emitBillboardGlint(consumer, positionMatrix, orbPos, rightDir, trailUp, orbSize, 153, 246, 228, orbAlpha);
             }
         }
@@ -242,7 +242,7 @@ public final class PredictionThemeRenderer {
             float crystalSway = (float) Math.sin(animTime * 2.5 + i * 1.2) * width1 * 0.6f;
             Vec3 cPos = p1.add(rightDir.scale(crystalSway)).add(0, crystalDrift, 0);
             float cSize = width1 * 0.09f;
-            int cAlpha = Mth.clamp((int) ((1.0f - crystalPhase) * maxAlpha * 1.2f), 0, maxAlpha);
+            int cAlpha = Math.clamp((int) ((1.0f - crystalPhase) * maxAlpha * 1.2f), 0, maxAlpha);
             emitHexGlint(consumer, positionMatrix, cPos, rightDir, trailUp, cSize, 96, 239, 255, cAlpha);
         }
 
@@ -265,7 +265,7 @@ public final class PredictionThemeRenderer {
                 Vec3 glint1 = base.add(rightDir.scale(Math.cos(angle1) * spiralR)).add(0, Math.sin(angle1) * spiralR, 0);
                 Vec3 glint2 = base.subtract(rightDir.scale(Math.cos(angle1) * spiralR)).subtract(0, Math.sin(angle1) * spiralR, 0);
                 float gSize = wK * 0.08f;
-                int gAlpha = Mth.clamp((int) (centerAlpha1 * 1.25f), 0, maxAlpha);
+                int gAlpha = Math.clamp((int) (centerAlpha1 * 1.25f), 0, maxAlpha);
                 emitBillboardGlint(consumer, positionMatrix, glint1, rightDir, trailUp, gSize, 255, 125, 10, gAlpha);
                 emitBillboardGlint(consumer, positionMatrix, glint2, rightDir, trailUp, gSize * 0.75f, 217, 70, 239, gAlpha);
             }
@@ -289,7 +289,7 @@ public final class PredictionThemeRenderer {
                 float fOrbit = wK * 0.9f * (float) Math.sin(animTime * 1.8 + gu * 0.5);
                 Vec3 flowerPos = p1.lerp(p2, t).add(rightDir.scale(fOrbit)).add(0, wK * 0.35f, 0);
                 float fSize = wK * 0.12f;
-                int fAlpha = Mth.clamp((int) (centerAlpha1 * 1.25f), 0, maxAlpha);
+                int fAlpha = Math.clamp((int) (centerAlpha1 * 1.25f), 0, maxAlpha);
                 emitSakuraFlower(consumer, positionMatrix, flowerPos, rightDir, trailUp, fSize, fAngle, 244, 114, 182, fAlpha);
             }
 
@@ -307,7 +307,7 @@ public final class PredictionThemeRenderer {
                 float petalFall = petalPhase * wK * 2.2f;
                 Vec3 petalPos = p1.lerp(p2, t).add(rightDir.scale(petalSway)).add(0, wK * 0.6f - petalFall, 0);
                 float petalSize = wK * 0.09f;
-                int petalAlpha = Mth.clamp((int) ((1.0f - petalPhase * 0.5f) * maxAlpha), 0, maxAlpha);
+                int petalAlpha = Math.clamp((int) ((1.0f - petalPhase * 0.5f) * maxAlpha), 0, maxAlpha);
                 emitPetalGlint(consumer, positionMatrix, petalPos, rightDir, trailUp, petalSize, 251, 113, 133, petalAlpha);
             }
         }
@@ -318,7 +318,7 @@ public final class PredictionThemeRenderer {
             float cDist = width1 * 1.5f;
             Vec3 cPos = p1.add(rightDir.scale(Math.cos(cOrbit) * cDist)).add(0, Math.sin(cOrbit) * cDist * 0.7f, 0);
             float cSize = width1 * 0.11f;
-            int cAlpha = Mth.clamp((int) (centerAlpha1 * 1.25f), 0, maxAlpha);
+            int cAlpha = Math.clamp((int) (centerAlpha1 * 1.25f), 0, maxAlpha);
             boolean isFlash = (int) (animTime * 8.0 + i) % 4 == 0;
             int cR = isFlash ? 255 : 192;
             int cG = isFlash ? 255 : 132;
@@ -359,7 +359,7 @@ public final class PredictionThemeRenderer {
             for (int pIdx = 0; pIdx < numPlanes; pIdx++) {
                 float planePhase = (float) ((animTime * 0.40 + pIdx * 0.50) % 1.0);
                 float pathT = planePhase * totalPathSteps;
-                int segIdx = Mth.clamp((int) pathT, 0, path.size() - 2);
+                int segIdx = Math.clamp((int) pathT, 0, path.size() - 2);
                 float segFrac = pathT - segIdx;
 
                 Vec3 pA = path.get(segIdx);
@@ -412,7 +412,7 @@ public final class PredictionThemeRenderer {
                 float twinkle = (float) Math.sin(animTime * 3.0 + s * 1.6);
                 if (twinkle > -0.2f) {
                     float starSize = 0.04f + 0.02f * Math.max(0.0f, twinkle);
-                    int starAlpha = Mth.clamp((int) ((0.7f + 0.3f * twinkle) * maxAlpha * 1.35f), 0, maxAlpha);
+                    int starAlpha = Math.clamp((int) ((0.7f + 0.3f * twinkle) * maxAlpha * 1.35f), 0, maxAlpha);
                     int sCol = twinkle > 0.4f ? 0xFFFFFF : (twinkle > 0.0f ? 0xE0F2FE : 0xDDD6FE);
                     int sR = VisualTheme.extractR(sCol);
                     int sG = VisualTheme.extractG(sCol);
@@ -446,7 +446,7 @@ public final class PredictionThemeRenderer {
                     int gR = (charIdx == 0) ? 230 : 0;
                     int gG = 255;
                     int gB = (charIdx == 0) ? 230 : (charIdx == 1 ? 65 : 30);
-                    int gAlpha = (charIdx == 0) ? maxAlpha : Mth.clamp(maxAlpha - charIdx * 25, 30, maxAlpha);
+                    int gAlpha = (charIdx == 0) ? maxAlpha : Math.clamp(maxAlpha - charIdx * 25, 30, maxAlpha);
 
                     emitMatrixGlyph(consumer, positionMatrix, cx, cy, cz, camRight, camUp, 0.045f, glyph, gR, gG, gB, gAlpha);
                 }
@@ -472,7 +472,7 @@ public final class PredictionThemeRenderer {
                 float flicker = (float) Math.sin(animTime * 8.0 + e * 2.1);
                 if (flicker > -0.3f) {
                     float emberSize = 0.035f + 0.015f * Math.max(0.0f, flicker);
-                    int emberAlpha = Mth.clamp((int) ((1.0f - eProgress * 0.7f) * maxAlpha * 1.2f), 0, maxAlpha);
+                    int emberAlpha = Math.clamp((int) ((1.0f - eProgress * 0.7f) * maxAlpha * 1.2f), 0, maxAlpha);
                     int eColor = flicker > 0.3f ? 0xFFFF66 : (flicker > 0.0f ? 0xFF8800 : 0xDC2626);
                     emitBillboardGlint(consumer, positionMatrix, cx, cy, cz, camRight, camUp, emberSize,
                             VisualTheme.extractR(eColor), VisualTheme.extractG(eColor), VisualTheme.extractB(eColor), emberAlpha);
@@ -497,7 +497,7 @@ public final class PredictionThemeRenderer {
 
                 float pulse = 0.6f + 0.4f * (float) Math.sin(animTime * 3.0 + s * 1.8);
                 float soulSize = 0.055f * pulse;
-                int soulAlpha = Mth.clamp((int) (pulse * maxAlpha * 0.95f), 0, maxAlpha);
+                int soulAlpha = Math.clamp((int) (pulse * maxAlpha * 0.95f), 0, maxAlpha);
                 emitBillboardGlint(consumer, positionMatrix, cx, cy, cz, camRight, camUp, soulSize, 45, 212, 191, soulAlpha);
             }
         }
@@ -508,7 +508,7 @@ public final class PredictionThemeRenderer {
             int numLightningArcs = (int) (10 * density);
             int timeStep = (int) (animTime * 14.0);
 
-            int arcAlpha = Mth.clamp((int) (maxAlpha * 1.35f), 0, maxAlpha);
+            int arcAlpha = Math.clamp((int) (maxAlpha * 1.35f), 0, maxAlpha);
             float arcWidth = domeRadius * 0.035f;
 
             Vec3 interceptDir = safeNormalize(state.trajectoryIntercept(), UP);
@@ -537,7 +537,7 @@ public final class PredictionThemeRenderer {
                     float azJitter = (jitterSeed - 50) / 50.0f * 0.22f;
                     float thJitter = (((jitterSeed * 7) % 100) - 50) / 50.0f * 0.06f;
 
-                    float curTheta = Mth.clamp(theta + thJitter, 0.02f * (float) Math.PI, 0.48f * (float) Math.PI);
+                    float curTheta = Math.clamp(theta + thJitter, 0.02f * (float) Math.PI, 0.48f * (float) Math.PI);
                     float curAz = baseAzimuth + azJitter;
 
                     float cosTheta = (float) Math.cos(curTheta);
@@ -598,7 +598,7 @@ public final class PredictionThemeRenderer {
                 float cz = (float) (Math.sin(aAngle) * rDist);
                 float aPulse = 0.6f + 0.4f * (float) Math.sin(animTime * 3.5 + a * 2.0);
                 float aSize = 0.045f * aPulse;
-                int aAlpha = Mth.clamp((int) (aPulse * maxAlpha * 1.1f), 0, maxAlpha);
+                int aAlpha = Math.clamp((int) (aPulse * maxAlpha * 1.1f), 0, maxAlpha);
                 emitHexGlint(consumer, positionMatrix, cx, cy, cz, camRight, camUp, aSize, 96, 239, 255, aAlpha);
             }
         }
@@ -617,7 +617,7 @@ public final class PredictionThemeRenderer {
             if (sectors >= 12) {
                 // 1. Central Event Horizon shadow disc
                 int voidSectors = 8;
-                int voidAlpha = Mth.clamp((int) (maxAlpha * 0.35f), 0, maxAlpha);
+                int voidAlpha = Math.clamp((int) (maxAlpha * 0.35f), 0, maxAlpha);
                 for (int s = 0; s < voidSectors; s++) {
                     double a1 = s * 2.0 * Math.PI / voidSectors;
                     double a2 = (s + 1) * 2.0 * Math.PI / voidSectors;
@@ -652,8 +652,8 @@ public final class PredictionThemeRenderer {
                     float out2x = (float) (Math.cos(a2) * rPhoton);
                     float out2z = (float) (Math.sin(a2) * rPhoton);
 
-                    int pAlpha1 = Mth.clamp((int) (maxAlpha * shimmer1), 0, maxAlpha);
-                    int pAlpha2 = Mth.clamp((int) (maxAlpha * shimmer2), 0, maxAlpha);
+                    int pAlpha1 = Math.clamp((int) (maxAlpha * shimmer1), 0, maxAlpha);
+                    int pAlpha2 = Math.clamp((int) (maxAlpha * shimmer2), 0, maxAlpha);
 
                     emitDoubleSidedQuad(consumer, positionMatrix,
                             in1x, 0.105f, in1z, 4, 1, 10, maxAlpha,
@@ -698,17 +698,17 @@ public final class PredictionThemeRenderer {
                         if (t == 0) {
                             colInR = 255; colInG = 255; colInB = 255;
                             colOutR = (int) (255 * doppler1); colOutG = (int) (125 * doppler1); colOutB = (int) (10 * doppler1);
-                            alphaIn = Mth.clamp((int) (maxAlpha * 1.2f * density1), 0, maxAlpha);
-                            alphaOut = Mth.clamp((int) (maxAlpha * 0.95f * density2), 0, maxAlpha);
+                            alphaIn = Math.clamp((int) (maxAlpha * 1.2f * density1), 0, maxAlpha);
+                            alphaOut = Math.clamp((int) (maxAlpha * 0.95f * density2), 0, maxAlpha);
                         } else if (t == 1) {
                             colInR = (int) (255 * doppler1); colInG = (int) (125 * doppler1); colInB = (int) (10 * doppler1);
                             colOutR = 217; colOutG = 70; colOutB = 239;
-                            alphaIn = Mth.clamp((int) (maxAlpha * 0.95f * density1), 0, maxAlpha);
-                            alphaOut = Mth.clamp((int) (maxAlpha * 0.60f * density2), 0, maxAlpha);
+                            alphaIn = Math.clamp((int) (maxAlpha * 0.95f * density1), 0, maxAlpha);
+                            alphaOut = Math.clamp((int) (maxAlpha * 0.60f * density2), 0, maxAlpha);
                         } else {
                             colInR = 217; colInG = 70; colInB = 239;
                             colOutR = 67; colOutG = 56; colOutB = 202;
-                            alphaIn = Mth.clamp((int) (maxAlpha * 0.60f * density1), 0, maxAlpha);
+                            alphaIn = Math.clamp((int) (maxAlpha * 0.60f * density1), 0, maxAlpha);
                             alphaOut = 0;
                         }
 
@@ -749,7 +749,7 @@ public final class PredictionThemeRenderer {
 
             int petalSegments = (int) (160 * density);
             float baseRot = (float) (animTime * 0.25);
-            int lobeAlpha = Mth.clamp((int) (maxAlpha * 1.15f), 0, maxAlpha);
+            int lobeAlpha = Math.clamp((int) (maxAlpha * 1.15f), 0, maxAlpha);
 
             if (petalSegments >= 24) {
                 for (int s = 0; s < petalSegments; s++) {
@@ -801,7 +801,7 @@ public final class PredictionThemeRenderer {
                             p2_2x, 0.11f, p2_2z, 244, 114, 182, lobeAlpha);
 
                     // Ring 3: Outer Blossom Pink Tip with Sakura Clefts
-                    int tipAlpha = Mth.clamp((int) (maxAlpha * 0.90f), 0, maxAlpha);
+                    int tipAlpha = Math.clamp((int) (maxAlpha * 0.90f), 0, maxAlpha);
                     emitDoubleSidedQuad(consumer, positionMatrix,
                             p3_1x, 0.11f, p3_1z, 251, 113, 133, lobeAlpha,
                             p4_1x, 0.11f, p4_1z, 254, 205, 211, tipAlpha,
@@ -821,7 +821,7 @@ public final class PredictionThemeRenderer {
                     float cy = yDist;
                     float cz = (float) (Math.sin(pAngle) * rDist);
                     float pPulse = 0.7f + 0.3f * (float) Math.sin(animTime * 3.0 + p);
-                    int petalAlpha = Mth.clamp((int) ((1.0f - pProgress * 0.4f) * maxAlpha), 0, maxAlpha);
+                    int petalAlpha = Math.clamp((int) ((1.0f - pProgress * 0.4f) * maxAlpha), 0, maxAlpha);
 
                     if (p % 2 == 0) {
                         emitSakuraFlower(consumer, positionMatrix, cx, cy, cz, camRight, camUp, 0.055f * pPulse, (float) (animTime * 2.0 + p), 244, 114, 182, petalAlpha);
@@ -844,7 +844,7 @@ public final class PredictionThemeRenderer {
                 float sparkle = (float) Math.sin(animTime * 5.0 + c * 2.3);
                 if (sparkle > 0.1f) {
                     float dSize = 0.035f + 0.02f * sparkle;
-                    int dAlpha = Mth.clamp((int) (sparkle * maxAlpha * 1.25f), 0, maxAlpha);
+                    int dAlpha = Math.clamp((int) (sparkle * maxAlpha * 1.25f), 0, maxAlpha);
                     int cCol = sparkle > 0.6f ? 0xFFFFFF : 0xE9D5FF;
                     emitBillboardGlint(consumer, positionMatrix, cx, cy, cz, camRight, camUp, dSize,
                             VisualTheme.extractR(cCol), VisualTheme.extractG(cCol), VisualTheme.extractB(cCol), dAlpha);

@@ -53,8 +53,8 @@ final class HudRenderer {
 
         // Map large config offsets into the mini-frame (config range +-1000 -> a few badge widths)
         float scale = badge / 40.0f;
-        int scaledOffX = Math.round(Mth.clamp(offX * scale, -fw / 3.0f, fw / 3.0f));
-        int scaledOffY = Math.round(Mth.clamp(offY * scale, -fh / 3.0f, fh / 3.0f));
+        int scaledOffX = Math.round(Math.clamp(offX * scale, -fw / 3.0f, fw / 3.0f));
+        int scaledOffY = Math.round(Math.clamp(offY * scale, -fh / 3.0f, fh / 3.0f));
 
         ImpactWarningBadgeAnchor safeAnchor = anchor != null ? anchor : ImpactWarningBadgeAnchor.TOP_LEFT;
 
@@ -70,8 +70,8 @@ final class HudRenderer {
         } + scaledOffY;
 
         // Keep on-frame
-        bx = Mth.clamp(bx, fx + 1, Math.max(fx + 1, fx + fw - badge - 1));
-        by = Mth.clamp(by, fy + 1, Math.max(fy + 1, fy + fh - badge - 1));
+        bx = Math.clamp(bx, fx + 1, Math.max(fx + 1, fx + fw - badge - 1));
+        by = Math.clamp(by, fy + 1, Math.max(fy + 1, fy + fh - badge - 1));
 
         // Soft anchor guide lines
         p.fill(fx + 1, by + badge / 2, fx + fw - 1, by + badge / 2 + 1, 0x18FFAA44);
@@ -100,9 +100,9 @@ final class HudRenderer {
             if (mc != null && mc.font != null) {
                 String label = offX + "," + offY;
                 int tw = mc.font.width(label);
-                int tx = Mth.clamp(bx + (badge - tw) / 2,
+                int tx = Math.clamp(bx + (badge - tw) / 2,
                         fx + 2, Math.max(fx + 2, fx + fw - tw - 2));
-                int ty = Mth.clamp(by + badge + 2,
+                int ty = Math.clamp(by + badge + 2,
                         fy + 2, Math.max(fy + 2, fy + fh - mc.font.lineHeight - 1));
                 g.text(mc.font, label, tx, ty, 0xFFB0B8C0);
             }

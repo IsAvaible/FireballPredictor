@@ -10,7 +10,7 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.SubmitNodeCollection;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.SubmitNodeStorage;
@@ -36,7 +36,7 @@ public class PredictionRenderer {
      */
     static final RenderType PREDICTION_GEOMETRY = RenderType.create(
         "fireballpredictor:prediction",
-        RenderSetup.builder(PredictionPipelines.PREDICTION).createRenderSetup()
+        RenderSetup.builder(PredictionPipelines::forStage).createRenderSetup()
     );
 
     /**
@@ -65,12 +65,12 @@ public class PredictionRenderer {
         int y = badge.y();
 
         int size = 20;
-        context.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace("hud/effect_background"), x, y, size, size);
+        context.blitSprite(GuiPipeline.TEXTURED, Identifier.withDefaultNamespace("hud/effect_background"), x, y, size, size);
 
         WarningProjectileType type = warningType == null ? WarningProjectileType.FIREBALL : warningType;
         if (type.customTexture() != null) {
             try {
-                context.blit(RenderPipelines.GUI_TEXTURED, type.customTexture(), x + 2, y + 2, 0, 0, 16, 16, 16, 16, 16, 16);
+                context.blit(GuiPipeline.TEXTURED, type.customTexture(), x + 2, y + 2, 0, 0, 16, 16, 16, 16, 16, 16);
             } catch (RuntimeException | LinkageError ignored) {
                 context.item(type.icon(), x + 2, y + 2);
             }
@@ -82,7 +82,7 @@ public class PredictionRenderer {
         int barY = y + size - 2;
         int barWidth = 15;
         int barHeight = 1;
-        int filledWidth = Math.max(1, Math.round(Mth.clamp(progress, 0.0f, 1.0f) * barWidth));
+        int filledWidth = Math.max(1, Math.round(Math.clamp(progress, 0.0f, 1.0f) * barWidth));
 
         context.fill(barX, barY, barX + barWidth, barY + barHeight, type.barBackgroundColor());
         context.fill(barX, barY, barX + filledWidth, barY + barHeight, type.barFillColor());

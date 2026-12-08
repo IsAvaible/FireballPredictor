@@ -20,14 +20,14 @@ config = "fireballpredictor.mixins.json"
 [[dependencies.fireballpredictor]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0,)"
+versionRange = "[26.4.0.0-beta,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.fireballpredictor]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,26.4)"
+versionRange = "[26.4,26.5)"
 ordering = "NONE"
 side = "BOTH"
 

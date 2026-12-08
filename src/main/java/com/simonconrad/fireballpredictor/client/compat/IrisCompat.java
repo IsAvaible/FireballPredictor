@@ -1,6 +1,6 @@
 package com.simonconrad.fireballpredictor.client.compat;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.simonconrad.fireballpredictor.client.render.PredictionPipelines;
 import com.simonconrad.fireballpredictor.platform.PlatformHelper;
 import org.slf4j.Logger;
@@ -99,12 +99,15 @@ public final class IrisCompat {
     }
 
     /** Keeps {@code net.irisshaders.*} off the classpath unless Iris is actually present. */
+    @SuppressWarnings({"unchecked", "rawtypes"})
     private static final class Holder {
-        private static void assignBasic(RenderPipeline pipeline) {
-            net.irisshaders.iris.api.v0.IrisApi.getInstance().assignPipeline(
-                pipeline,
-                net.irisshaders.iris.api.v0.IrisProgram.BASIC
-            );
+        private static void assignBasic(RenderPipeline pipeline) throws Exception {
+            Class<?> irisApiClass = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
+            Class<?> irisProgramClass = Class.forName("net.irisshaders.iris.api.v0.IrisProgram");
+            Object apiInstance = irisApiClass.getMethod("getInstance").invoke(null);
+            Object basicProgram = Enum.valueOf((Class<Enum>) irisProgramClass, "BASIC");
+            Method assign = irisApiClass.getMethod("assignPipeline", RenderPipeline.class, irisProgramClass);
+            assign.invoke(apiInstance, pipeline, basicProgram);
         }
     }
 }

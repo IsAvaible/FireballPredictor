@@ -15,8 +15,7 @@
     "FeatureRenderDispatcherMixin",
     "LevelRendererMixin",
     "ClientPacketListenerMixin",
-    "MinecraftMixin",
-    "RenderPipelinesAccessor"
+    "MinecraftMixin"
   ],
   "injectors": {
     "defaultRequire": 1

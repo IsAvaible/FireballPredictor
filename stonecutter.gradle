@@ -5,7 +5,7 @@ plugins {
 	alias(libs.plugins.mod.publish) apply false
 }
 
-stonecutter.active "26.3-fabric" /* [SC] DO NOT EDIT */
+stonecutter.active "26.4-fabric" /* [SC] DO NOT EDIT */
 
 stonecutter.parameters {
 	def loader = node.project.property("loader").toString()
@@ -39,7 +39,7 @@ tasks.register("publishMods") {
 tasks.register("runGameTest") {
 	group = "fabric"
 	description = "Runs GameTests on the active Fabric subproject."
-	dependsOn(":26.3-fabric:runGameTest")
+	dependsOn(":26.4-fabric:runGameTest")
 }
 
 tasks.register("runClient") {

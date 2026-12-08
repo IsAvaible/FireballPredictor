@@ -4,7 +4,7 @@ import com.simonconrad.fireballpredictor.client.render.DynamicHeartOverlayManage
 import com.simonconrad.fireballpredictor.client.render.HeartOverlayRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 import static com.simonconrad.fireballpredictor.client.gui.preview.RenderUtils.drawDisabledLabel;
@@ -118,20 +118,20 @@ final class DamageEstimatorRenderer {
         boolean drawn = false;
         if (heartSpriteAvailable) {
             try {
-                g.blitSprite(RenderPipelines.GUI_TEXTURED, CONTAINER_SPRITE, x, y, 9, 9);
-                g.blitSprite(RenderPipelines.GUI_TEXTURED, FULL_SPRITE, x, y, 9, 9);
+                g.blitSprite(GuiPipeline.TEXTURED, CONTAINER_SPRITE, x, y, 9, 9);
+                g.blitSprite(GuiPipeline.TEXTURED, FULL_SPRITE, x, y, 9, 9);
                 if (cracked) {
                     if (DynamicHeartOverlayManager.isInitialized()) {
                         Identifier dynamicTex = DynamicHeartOverlayManager.getOverlayTexture(true, true, blinking, frozen);
                         if (dynamicTex != null) {
-                            g.blit(RenderPipelines.GUI_TEXTURED, dynamicTex, x, y, 0.0F, 0.0F, 9, 9, 9, 9);
+                            g.blit(GuiPipeline.TEXTURED, dynamicTex, x, y, 0.0F, 0.0F, 9, 9, 9, 9);
                         }
                     } else {
                         Identifier crackSprite = HeartOverlayRenderer.getOverlaySprite(true, true, blinking, frozen);
                         if (crackSprite == null) {
                             crackSprite = blinking ? CRACKING_FULL_BLINKING : CRACKING_FULL;
                         }
-                        g.blitSprite(RenderPipelines.GUI_TEXTURED, crackSprite, x, y, 9, 9);
+                        g.blitSprite(GuiPipeline.TEXTURED, crackSprite, x, y, 9, 9);
                     }
                 }
                 drawn = true;

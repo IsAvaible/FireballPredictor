@@ -53,7 +53,7 @@ final class TrajectoryRenderer {
         boolean drawShroud = !coreOnly;
         boolean drawCore = coreGlow || coreOnly;
 
-        float halfWidth = Mth.clamp(1.1f + widthFactor * 7.0f, 1.1f, 9.0f);
+        float halfWidth = Math.clamp(1.1f + widthFactor * 7.0f, 1.1f, 9.0f);
 
         int fallbackRgb = VisualTheme.packRgb(color.getRed(), color.getGreen(), color.getBlue());
         VisualTheme activeTheme = theme == null ? VisualTheme.DEFAULT : theme;
@@ -176,8 +176,8 @@ final class TrajectoryRenderer {
      * at the impact.
      */
     private static float widthProfile(float t) {
-        float launch = Mth.clamp(t / 0.06f, 0.0f, 1.0f);
-        float impact = Mth.clamp((1.0f - t) / 0.14f, 0.0f, 1.0f);
+        float launch = Math.clamp(t / 0.06f, 0.0f, 1.0f);
+        float impact = Math.clamp((1.0f - t) / 0.14f, 0.0f, 1.0f);
         float grow = 0.55f + 0.45f * t;
         return grow * (0.30f + 0.70f * launch) * smoothstep(impact);
     }

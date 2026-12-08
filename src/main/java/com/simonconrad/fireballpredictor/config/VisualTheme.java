@@ -292,7 +292,7 @@ public enum VisualTheme implements NameableEnum {
             }
             case CYBERPUNK -> {
                 // Sweeping Outrun synthwave gradient
-                float wave = Mth.clamp((float) (latProgress + 0.15f * Math.sin(time * 0.8 + lonProgress * 2.0 * Math.PI)), 0.0f, 1.0f);
+                float wave = Math.clamp((float) (latProgress + 0.15f * Math.sin(time * 0.8 + lonProgress * 2.0 * Math.PI)), 0.0f, 1.0f);
                 yield lerpRgb(0x00F0FF, 0xFF007F, wave);
             }
             case MATRIX -> {
@@ -333,7 +333,7 @@ public enum VisualTheme implements NameableEnum {
             }
             case CELESTIAL -> {
                 // Luminous Cosmic Nebula: Galactic Violet -> Cosmic Nebula Teal -> Starlight Lilac
-                float wave = Mth.clamp((float) (latProgress + 0.20f * Math.sin(time * 0.5 + lonProgress * 2.0 * Math.PI)), 0.0f, 1.0f);
+                float wave = Math.clamp((float) (latProgress + 0.20f * Math.sin(time * 0.5 + lonProgress * 2.0 * Math.PI)), 0.0f, 1.0f);
                 yield lerp3Rgb(0x6D28D9, 0x06B6D4, 0xC084FC, wave);
             }
             case GHOST -> {
@@ -572,7 +572,7 @@ public enum VisualTheme implements NameableEnum {
     }
 
     public static int lerpRgb(int rgb1, int rgb2, float t) {
-        float f = Mth.clamp(t, 0.0f, 1.0f);
+        float f = Math.clamp(t, 0.0f, 1.0f);
         int r1 = (rgb1 >> 16) & 0xFF;
         int g1 = (rgb1 >> 8) & 0xFF;
         int b1 = rgb1 & 0xFF;
@@ -593,7 +593,7 @@ public enum VisualTheme implements NameableEnum {
     }
 
     public static int lerp3Rgb(int rgb1, int rgb2, int rgb3, float split, float t) {
-        float f = Mth.clamp(t, 0.0f, 1.0f);
+        float f = Math.clamp(t, 0.0f, 1.0f);
         if (f < split) {
             return lerpRgb(rgb1, rgb2, split > 0.0f ? f / split : 0.0f);
         } else {
@@ -603,7 +603,7 @@ public enum VisualTheme implements NameableEnum {
     }
 
     public static int packArgb(int rgb, int a) {
-        return ((Mth.clamp(a, 0, 255)) << 24) | (rgb & 0xFFFFFF);
+        return ((Math.clamp(a, 0, 255)) << 24) | (rgb & 0xFFFFFF);
     }
 
     public static int lightenRgb(int rgb, float amount) {

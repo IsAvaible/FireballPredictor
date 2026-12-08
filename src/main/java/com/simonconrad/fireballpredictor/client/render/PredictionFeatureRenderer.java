@@ -135,8 +135,8 @@ public class PredictionFeatureRenderer extends RenderTypeFeatureRenderer<Predict
             // Clamped against MAX_TRAIL_ALPHA: with the translucent
             // (non-additive) pipeline a high alpha would paint over the cracking overlay of blocks the
             // ribbon crosses.
-            int centerAlpha1 = Mth.clamp((int) (baseCenterAlpha1 * alphaBlend1 * pulse1 * dash1 * fade * themeAlphaMod), 0, maxAlpha);
-            int centerAlpha2 = Mth.clamp((int) (baseCenterAlpha2 * alphaBlend2 * pulse2 * dash2 * fade * themeAlphaMod), 0, maxAlpha);
+            int centerAlpha1 = Math.clamp((int) (baseCenterAlpha1 * alphaBlend1 * pulse1 * dash1 * fade * themeAlphaMod), 0, maxAlpha);
+            int centerAlpha2 = Math.clamp((int) (baseCenterAlpha2 * alphaBlend2 * pulse2 * dash2 * fade * themeAlphaMod), 0, maxAlpha);
             int edgeAlpha = 0;
 
             Vec3 perp = dir.cross(camLook);
@@ -175,8 +175,8 @@ public class PredictionFeatureRenderer extends RenderTypeFeatureRenderer<Predict
                 int pass2G = isCoreOnly ? sg : VisualTheme.extractG(segCoreRgb);
                 int pass2B = isCoreOnly ? sb : VisualTheme.extractB(segCoreRgb);
 
-                int coreAlphaCenter1 = isCoreOnly ? centerAlpha1 : Mth.clamp((int) (centerAlpha1 * 1.25f), 0, maxAlpha);
-                int coreAlphaCenter2 = isCoreOnly ? centerAlpha2 : Mth.clamp((int) (centerAlpha2 * 1.25f), 0, maxAlpha);
+                int coreAlphaCenter1 = isCoreOnly ? centerAlpha1 : Math.clamp((int) (centerAlpha1 * 1.25f), 0, maxAlpha);
+                int coreAlphaCenter2 = isCoreOnly ? centerAlpha2 : Math.clamp((int) (centerAlpha2 * 1.25f), 0, maxAlpha);
                 int coreAlphaEdge1 = isCoreOnly ? 0 : (int) (centerAlpha1 * 0.4f);
                 int coreAlphaEdge2 = isCoreOnly ? 0 : (int) (centerAlpha2 * 0.4f);
 
@@ -298,7 +298,7 @@ public class PredictionFeatureRenderer extends RenderTypeFeatureRenderer<Predict
         // frame. The base dome shell geometry is untouched; only particle/glyph/sprite passes LOD,
         // fading to zero beyond ~60 blocks.
         float camDist = (float) cameraLocal.length();
-        float density = Mth.clamp(60.0f / Math.max(1.0f, camDist), 0.0f, 1.0f);
+        float density = Math.clamp(60.0f / Math.max(1.0f, camDist), 0.0f, 1.0f);
 
         // Camera basis vectors for dome particle/glyph billboarding
         Vec3 camLook = safeNormalize(cameraLocal, FORWARD);
@@ -309,8 +309,8 @@ public class PredictionFeatureRenderer extends RenderTypeFeatureRenderer<Predict
         // Every dome quad uses the same RGB or theme-evaluated RGB, with a normal alpha blend.
         for (int qIdx = 0; qIdx < totalQuads; qIdx++) {
             PredictionRenderData.DomeQuad quad = state.domeQuads().get(qIdx);
-            int base1 = Mth.clamp((int) (quad.alpha1() * pulseFactor * fade), 0, maxAlpha);
-            int base2 = Mth.clamp((int) (quad.alpha2() * pulseFactor * fade), 0, maxAlpha);
+            int base1 = Math.clamp((int) (quad.alpha1() * pulseFactor * fade), 0, maxAlpha);
+            int base2 = Math.clamp((int) (quad.alpha2() * pulseFactor * fade), 0, maxAlpha);
 
             int lat = qIdx / longitudeBands;
             int lon = qIdx % longitudeBands;
@@ -327,10 +327,10 @@ public class PredictionFeatureRenderer extends RenderTypeFeatureRenderer<Predict
                 alphaMult = theme.getDomeAlphaModulation(latProgress, lonProgress, animTime);
             }
 
-            int a1 = Mth.clamp((int) (fresnelAlpha(quad.p1(), base1, cameraLocal, fresnelStrength, maxAlpha, fade) * alphaMult), 0, maxAlpha);
-            int a2 = Mth.clamp((int) (fresnelAlpha(quad.p2(), base1, cameraLocal, fresnelStrength, maxAlpha, fade) * alphaMult), 0, maxAlpha);
-            int a3 = Mth.clamp((int) (fresnelAlpha(quad.p3(), base2, cameraLocal, fresnelStrength, maxAlpha, fade) * alphaMult), 0, maxAlpha);
-            int a4 = Mth.clamp((int) (fresnelAlpha(quad.p4(), base2, cameraLocal, fresnelStrength, maxAlpha, fade) * alphaMult), 0, maxAlpha);
+            int a1 = Math.clamp((int) (fresnelAlpha(quad.p1(), base1, cameraLocal, fresnelStrength, maxAlpha, fade) * alphaMult), 0, maxAlpha);
+            int a2 = Math.clamp((int) (fresnelAlpha(quad.p2(), base1, cameraLocal, fresnelStrength, maxAlpha, fade) * alphaMult), 0, maxAlpha);
+            int a3 = Math.clamp((int) (fresnelAlpha(quad.p3(), base2, cameraLocal, fresnelStrength, maxAlpha, fade) * alphaMult), 0, maxAlpha);
+            int a4 = Math.clamp((int) (fresnelAlpha(quad.p4(), base2, cameraLocal, fresnelStrength, maxAlpha, fade) * alphaMult), 0, maxAlpha);
 
             consumer.addVertex(positionMatrix, (float) quad.p1().x, (float) quad.p1().y, (float) quad.p1().z).setColor(qr, qg, qb, a1);
             consumer.addVertex(positionMatrix, (float) quad.p2().x, (float) quad.p2().y, (float) quad.p2().z).setColor(qr, qg, qb, a2);
@@ -398,7 +398,7 @@ public class PredictionFeatureRenderer extends RenderTypeFeatureRenderer<Predict
         // add a fixed rim glow so the silhouette reads even where the latitude profile is zero.
         float alpha = base * (1.0f - strength + strength * fresnel)
                 + FRESNEL_RIM_GLOW * fade * strength * fresnel;
-        return Mth.clamp((int) alpha, 0, maxAlpha);
+        return Math.clamp((int) alpha, 0, maxAlpha);
     }
 }
 

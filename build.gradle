@@ -261,13 +261,13 @@ publishMods {
 
 	github {
 		accessToken = providers.environmentVariable("GITHUB_TOKEN")
-		repository = providers.environmentVariable("GITHUB_REPOSITORY").orElse("user/FireballPredictor")
-		commitish = providers.environmentVariable("GITHUB_SHA").orElse("main")
+		repository = providers.environmentVariable("GITHUB_REPOSITORY").orElse("IsAvaible/FireballPredictor")
+		commitish = providers.environmentVariable("GITHUB_SHA").orElse("master")
 		tagName = providers.environmentVariable("GITHUB_REF_NAME").orElse("v${project.mod_version}+${project.minecraft_version}")
 		displayName = "FireballPredictor ${project.mod_version} (MC ${project.minecraft_version})"
 
 		if (isNeoForge) {
-			parent project(":26.3-fabric").tasks.named("publishGithub")
+			parent project(":26.4-fabric").tasks.named("publishGithub")
 		}
 	}
 }

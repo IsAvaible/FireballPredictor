@@ -5,8 +5,9 @@ import java.util.Optional;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
 import net.minecraft.client.renderer.texture.TextureManager;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -69,7 +70,7 @@ public final class DynamicHeartOverlayManager {
     public static final Identifier VANILLA_CONTAINER_ID =
             Identifier.fromNamespaceAndPath("minecraft", "textures/gui/sprites/hud/heart/container.png");
 
-    private static final DynamicTexture[] DYNAMIC_TEXTURES = new DynamicTexture[12];
+    private static final TextureResources[] DYNAMIC_TEXTURES = new TextureResources[12];
     private static volatile boolean initialized = false;
 
     private DynamicHeartOverlayManager() {
@@ -311,10 +312,12 @@ public final class DynamicHeartOverlayManager {
     }
 
     private static void registerTexture(TextureManager manager, int index, Identifier id, NativeImage image) {
-        DynamicTexture texture = new DynamicTexture(() -> "heart_cracking_overlay", image);
-        texture.upload();
-        manager.register(id, texture);
-        DYNAMIC_TEXTURES[index] = texture;
+        TextureResources resources;
+        try (image) {
+            resources = TextureResources.from2dImage(() -> "heart_cracking_overlay", image);
+        }
+        manager.registerProvider(id, new ExternalTextureProvider(resources));
+        DYNAMIC_TEXTURES[index] = resources;
     }
 
     private static void closeDynamicTextures() {

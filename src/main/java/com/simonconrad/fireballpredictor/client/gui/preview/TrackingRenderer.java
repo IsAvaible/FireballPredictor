@@ -124,7 +124,7 @@ final class TrackingRenderer {
 
         float time = seconds();
 
-        int icon = Mth.clamp(Math.min(h - 8, w / 4), 10, 24);
+        int icon = Math.clamp(Math.min(h - 8, w / 4), 10, 24);
         int ix = x + Math.max(3, w / 20);
         int iy = y + (h - icon) / 2;
 
@@ -225,8 +225,8 @@ final class TrackingRenderer {
         // if (mc != null && mc.font != null) {
         //     String text = enabled ? label : "OFF";
         //     int tw = mc.font.width(text);
-        //     int tx = Mth.clamp(px + (plate - tw) / 2, x + 2, x + w - tw - 2);
-        //     int ty = Mth.clamp(py + plate + 1, y + 1, y + h - mc.font.lineHeight - 1);
+        //     int tx = Math.clamp(px + (plate - tw) / 2, x + 2, x + w - tw - 2);
+        //     int ty = Math.clamp(py + plate + 1, y + 1, y + h - mc.font.lineHeight - 1);
         //     // Only draw if it fits without colliding with the chip row
         //     if (ty + mc.font.lineHeight <= y + h - 2 && plate + 6 < h) {
         //         g.text(mc.font, text, tx, ty, enabled ? 0xFFB8C0C8 : 0xFF8A5050);
@@ -238,7 +238,7 @@ final class TrackingRenderer {
         int chipAreaRight = x + w - Math.max(4, w / 30);
         int chipAreaW = Math.max(8, chipAreaRight - chipAreaLeft);
         int n = chips.size();
-        int chip = Mth.clamp(Math.min(h - 8, chipAreaW / Math.max(1, n) - 2), 8, 18);
+        int chip = Math.clamp(Math.min(h - 8, chipAreaW / Math.max(1, n) - 2), 8, 18);
         int totalChipsW = n * chip + Math.max(0, n - 1) * 2;
         int startX = chipAreaLeft + Math.max(0, (chipAreaW - totalChipsW) / 2);
         int chipY = y + (h - chip) / 2;
@@ -261,7 +261,7 @@ final class TrackingRenderer {
             if (on) {
                 // Tiny pulse reticle corner
                 float pulse = 0.7f + 0.3f * (float) Math.sin(time * 3.2f + i * 0.7f);
-                int pr = Mth.clamp((int) (180 * pulse), 40, 220);
+                int pr = Math.clamp((int) (180 * pulse), 40, 220);
                 int accent = pack(col.getRed(), col.getGreen(), col.getBlue(), pr);
                 p.fill(cx0, chipY, cx0 + 2, chipY + 1, accent);
                 p.fill(cx0, chipY, cx0 + 1, chipY + 2, accent);

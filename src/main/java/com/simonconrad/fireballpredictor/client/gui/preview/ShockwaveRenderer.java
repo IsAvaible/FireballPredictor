@@ -45,7 +45,7 @@ final class ShockwaveRenderer {
                     // Staggered "cracking" severity for schematic feel
                     int severity = (row + col) % 3;
                     double flash = 0.55 + 0.45 * Math.sin(time * 4.5 + row * 1.3 + col);
-                    int crackA = Mth.clamp((int) ((40 + severity * 45) * flash), 0, 255);
+                    int crackA = Math.clamp((int) ((40 + severity * 45) * flash), 0, 255);
                     int crack = (crackA << 24) | 0x00E0E0E0;
                     p.line(bx + 3, by + 3, bx + cell - 4, by + cell - 4, crack);
                     p.line(bx + cell - 4, by + 3, bx + 3, by + cell - 4, crack);
@@ -73,7 +73,7 @@ final class ShockwaveRenderer {
         // Translucent dome body with 3D radial Fresnel falloff rendered via stepped radial spans.
         int minY = Mth.floor(cy - radius);
         int maxY = Mth.ceil(cy + radius);
-        float fresnelWeight = Mth.clamp(fresnelStrength, 0.0f, 1.0f);
+        float fresnelWeight = Math.clamp(fresnelStrength, 0.0f, 1.0f);
 
         final int numBands = 16;
         float[] bandRadiiSq = new float[numBands + 1];
@@ -91,7 +91,7 @@ final class ShockwaveRenderer {
             float modulatedAlpha = Mth.lerp(fresnel, 20.0f, 135.0f);
             float baseAlpha = Mth.lerp(fresnelWeight, flatAlpha, modulatedAlpha);
             float alphaMod = activeTheme.getDomeAlphaModulation(d, 0.0f, time);
-            int a = Mth.clamp((int) (baseAlpha * pulse * alphaMod), 0, 255);
+            int a = Math.clamp((int) (baseAlpha * pulse * alphaMod), 0, 255);
 
             int bandRgb = activeTheme.getDomeColorPacked(null, null, d, 0.0f, time, fallbackRgb);
             bandColors[i] = pack(bandRgb, a);
@@ -126,9 +126,9 @@ final class ShockwaveRenderer {
         // Rim + inner echo ring
         int rimRgb = activeTheme.getDomeColorPacked(null, null, 1.0f, 0.0f, time, fallbackRgb);
         ring(p, cx, cy, radius, 1.6f,
-                pack(rimRgb, Mth.clamp((int) (200 * pulse), 0, 255)));
+                pack(rimRgb, Math.clamp((int) (200 * pulse), 0, 255)));
         ring(p, cx, cy, radius * 0.72f, 1.0f,
-                pack(rimRgb, Mth.clamp((int) (70 * pulse), 0, 120)));
+                pack(rimRgb, Math.clamp((int) (70 * pulse), 0, 120)));
 
         // Epicentre
         int epiRgb = activeTheme.getDomeColorPacked(null, null, 0.0f, 0.0f, time, fallbackRgb);
