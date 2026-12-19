@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.2
+- **Minecraft 26.4.1 & NeoForge Support:** Updated both Fabric and NeoForge builds to Minecraft 26.4.1, including NeoForge `26.4.1.3-beta` (`RegisterHudLayersEvent` / `VanillaHudLayers`) and Iris `1.12.5+26.4.1` shader support across both loaders.
+- **Command Suggestions Fix:** Migrated `/fppreview` theme tab-completion to vanilla's codec-serializable `SuggestLiteralString`, fixing a login disconnect on NeoForge 26.4.1.
+- **Dependency Upgrades:** Updated Fabric API (`0.170.0+26.4.1`), ModMenu (`22.0.0-rc.2`), Iris (`1.12.5+26.4.1`), NeoForge (`26.4.1.3-beta`), and ModDevGradle (`2.0.151`).
+
 ## 1.13.1
 - **Iris 26.4 Shader Support:** Updated Iris compatibility dependency to Minecraft 26.4.
 - **Dependency Upgrades:** Updated Fabric API, YetAnotherConfigLib, and ModMenu.

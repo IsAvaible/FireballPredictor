@@ -65,10 +65,10 @@ import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 *///?}
@@ -118,14 +118,14 @@ public class FireballPredictorClient {
                 (ResourceManagerReloadListener) FireballPredictorClient::onResourceReload
         ));
 
-        modBus.addListener(RegisterGuiLayersEvent.class, event -> {
+        modBus.addListener(RegisterHudLayersEvent.class, event -> {
             event.registerBelow(
-                    VanillaGuiLayers.CHAT,
+                    VanillaHudLayers.CHAT,
                     Identifier.fromNamespaceAndPath("fireballpredictor", "impact_warning"),
                     graphics -> renderImpactWarningHud(graphics)
             );
             event.registerAbove(
-                    VanillaGuiLayers.PLAYER_HEALTH,
+                    VanillaHudLayers.PLAYER_HEALTH,
                     Identifier.fromNamespaceAndPath("fireballpredictor", "damage_hearts"),
                     graphics -> renderDamageHeartsHud(graphics)
             );

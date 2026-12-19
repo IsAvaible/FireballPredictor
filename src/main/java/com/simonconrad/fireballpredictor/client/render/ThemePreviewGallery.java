@@ -2,6 +2,7 @@ package com.simonconrad.fireballpredictor.client.render;
 
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
@@ -177,13 +178,12 @@ public final class ThemePreviewGallery {
     //?}
 
     public static <S> void registerCommands(CommandDispatcher<S> dispatcher) {
+        List<String> themeKeys = new ArrayList<>(VisualTheme.values().length);
+        for (VisualTheme theme : VisualTheme.values()) {
+            themeKeys.add(theme.getKey());
+        }
         var themeArg = RequiredArgumentBuilder.<S, String>argument("theme", StringArgument.greedyString())
-            .suggests((context, builder) -> {
-                for (VisualTheme theme : VisualTheme.values()) {
-                    builder.suggest(theme.getKey());
-                }
-                return builder.buildFuture();
-            })
+            .suggests(new SuggestLiteralString(themeKeys).toBrigadier())
             .executes(context -> {
                 String input = StringArgument.getString(context, "theme");
                 applyThemeByCommandInput(input, Minecraft.getInstance().player);

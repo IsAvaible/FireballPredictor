@@ -19,9 +19,9 @@ plugins {
 
 stonecutter {
 	create(rootProject) {
-		version("26.4-fabric", "26.4")
-		version("26.4-neoforge", "26.4")
-		vcsVersion = "26.4-fabric"
+		version("26.4.1-fabric", "26.4.1")
+		version("26.4.1-neoforge", "26.4.1")
+		vcsVersion = "26.4.1-fabric"
 	}
 }
 

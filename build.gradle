@@ -267,7 +267,7 @@ publishMods {
 		displayName = "FireballPredictor ${project.mod_version} (MC ${project.minecraft_version})"
 
 		if (isNeoForge) {
-			parent project(":26.4-fabric").tasks.named("publishGithub")
+			parent project(":26.4.1-fabric").tasks.named("publishGithub")
 		}
 	}
 }
